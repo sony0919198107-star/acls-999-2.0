@@ -11,167 +11,208 @@
 :root{
   --navy:#102f4a;--navy-dark:#0b2236;--blue:#2684ff;--green:#20a66a;
   --red:#df4b4b;--orange:#f2a927;--purple:#7650e8;--text:#17324a;
-  --muted:#6d8192;--line:#dce6ed;--bg:#edf2f6;--shadow:0 6px 20px rgba(16,47,74,.08)
+  --muted:#6d8192;--line:#dce6ed;--bg:#e8eef4;--shadow:0 4px 14px rgba(16,47,74,.08)
 }
 *{box-sizing:border-box;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;line-height:1.45}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--text);font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;line-height:1.35}
 
-/* ==================== 第一層：置頂固定狀態列 (Sticky HUD) ==================== */
-.sticky-hud{
-  position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;
-  padding:10px 18px;box-shadow:0 4px 16px rgba(0,0,0,.18);
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px
+/* 桌機與橫向平板鎖定 100vh 一頁式戰情室（零捲動） */
+@media(min-width:1024px){
+  body{overflow:hidden;display:flex;flex-direction:column}
 }
-.hud-brand{display:flex;align-items:center;gap:10px}
-.hud-brand h1{margin:0;font-size:18px;letter-spacing:.5px}
-.hud-author{font-size:12px;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:6px;font-weight:700}
-.hud-metrics{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hud-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:9px;display:flex;align-items:center;gap:6px;font-size:13px}
-.hud-pill b{font-size:17px;color:#60a5fa}
+
+/* ==================== 頂部置頂固定狀態列 (Sticky HUD) ==================== */
+.sticky-hud{
+  flex:0 0 auto;background:var(--navy);color:#fff;
+  padding:7px 14px;box-shadow:0 3px 10px rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;z-index:50
+}
+.hud-brand{display:flex;align-items:center;gap:8px}
+.hud-brand h1{margin:0;font-size:16px;letter-spacing:.4px}
+.hud-author{font-size:11px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-weight:700}
+.hud-metrics{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hud-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:3px 10px;border-radius:7px;display:flex;align-items:center;gap:5px;font-size:12px}
+.hud-pill b{font-size:15px;color:#60a5fa}
 .hud-pill.status-active b{color:#4ade80}
 .hud-pill.status-warn b{color:#fbbf24}
 .hud-pill.status-end b{color:#f87171}
 .hud-tools{display:flex;gap:6px}
-.hud-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.hud-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
 .hud-btn.on{background:var(--green);border-color:var(--green)}
 .hud-btn.test-on{background:var(--orange);color:#172a3b;border-color:var(--orange)}
 
-.container{max-width:1440px;margin:auto;padding:14px 16px 36px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
-.card-title{font-size:16px;font-weight:800;color:var(--navy);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card-title-left{display:flex;align-items:center;gap:8px}
-.card-title-left:before{content:"";width:5px;height:20px;background:var(--blue);border-radius:3px}
+/* ==================== 單頁三欄戰情主視窗 ==================== */
+.war-room{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1.02fr 1.22fr 1.06fr;
+  gap:10px;padding:10px 12px 6px
+}
+.col-pane{
+  display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden
+}
+.card{
+  background:#fff;border-radius:12px;padding:10px 12px;
+  box-shadow:var(--shadow);border:1px solid #dbe5ee;
+  display:flex;flex-direction:column
+}
+.card-title{
+  font-size:13.5px;font-weight:800;color:var(--navy);margin:0 0 7px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap
+}
+.card-title-left{display:flex;align-items:center;gap:6px}
+.card-title-left:before{content:"";width:4px;height:15px;background:var(--blue);border-radius:2px}
 
-/* 病人資訊與啟動前歷程（極簡列） */
-.meta-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.meta-input{background:#fff;border:1px solid #cbd8e3;border-radius:9px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--navy);width:170px;outline:none}
-.meta-input:focus{border-color:var(--blue)}
-.pre-cpr-strip{background:#f4f8fc;border:1px solid #c9dcee;border-radius:12px;padding:10px 14px;margin-bottom:14px}
-.pre-cpr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pre-cpr-row input[type="text"]{padding:7px 10px;border:1px solid #c8d5df;border-radius:8px;font-size:13px;background:#fff}
-.tag-btn{padding:6px 11px;font-size:12px;border-radius:7px;background:#e2ecf5;color:#123a5e;border:1px solid #bfd6ea;cursor:pointer;font-weight:700;transition:.12s}
-.tag-btn:hover{background:#d0e3f4}
+/* 通用按鈕與標籤 */
+button,.btn-link{
+  border:0;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:800;
+  cursor:pointer;transition:.12s;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--blue);color:#fff}.green{background:var(--green);color:#fff}
+.danger{background:var(--red);color:#fff}.orange{background:var(--orange);color:#172a3b}
+.purple{background:var(--purple);color:#fff}.neutral{background:#e4e9ee;color:#243d52}
+.dark{background:#35536e;color:#fff}
+.tag-btn{
+  padding:4px 8px;font-size:11px;border-radius:6px;background:#e6eff7;
+  color:#123a5e;border:1px solid #c3d7ea;cursor:pointer;font-weight:700
+}
+.tag-btn:hover{background:#d4e5f5}
 
-/* ==================== 第二層：第一屏核心操作區 ==================== */
-.dual-timer-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.pacing-box{color:#fff;border-radius:15px;padding:14px 18px;transition:all .25s;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+/* ==================== 左欄：病人資訊＋雙計時引擎＋主控 ==================== */
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.meta-input{
+  background:#f8fafc;border:1px solid #cbd8e3;border-radius:7px;
+  padding:6px 9px;font-size:12.5px;font-weight:700;color:var(--navy);width:100%;outline:none
+}
+.meta-input:focus{border-color:var(--blue);background:#fff}
+
+.pacing-box{
+  color:#fff;border-radius:12px;padding:10px 14px;transition:all .2s;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between
+}
 .cpr-box{background:var(--navy)}
 .epi-box{background:#123f38;border:2px solid #20a66a}
 
-@keyframes pulseWarn{from{transform:scale(1)}to{transform:scale(1.012);box-shadow:0 0 16px rgba(242,169,39,.6)}}
-@keyframes pulseDanger{from{transform:scale(1)}to{transform:scale(1.015);box-shadow:0 0 18px rgba(223,75,75,.75)}}
+@keyframes pulseWarn{from{transform:scale(1)}to{transform:scale(1.01);box-shadow:0 0 14px rgba(242,169,39,.65)}}
+@keyframes pulseDanger{from{transform:scale(1)}to{transform:scale(1.012);box-shadow:0 0 16px rgba(223,75,75,.8)}}
 .pacing-box.warning10{background:#d97706!important;border-color:#b45309!important;animation:pulseWarn .75s infinite alternate}
 .pacing-box.due{background:#991b1b!important;border-color:#dc2626!important;animation:pulseDanger .75s infinite alternate}
 .pacing-box.waiting{background:#fff3d6!important;color:#704d00!important;border:2px solid #eab308!important}
 
-.pacing-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;opacity:.9}
-.pacing-mid{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin:6px 0}
-.pacing-num{font-size:44px;font-weight:900;line-height:1}
+.pacing-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;opacity:.92}
+.pacing-mid{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:4px 0}
+.pacing-num{font-size:36px;font-weight:900;line-height:1}
 .cpr-box .pacing-num{color:#60a5fa}
 .epi-box .pacing-num{color:#4ade80}
 .pacing-box.warning10 .pacing-num,.pacing-box.due .pacing-num{color:#fff!important}
 .pacing-box.waiting .pacing-num{color:#b45309!important}
-.pacing-clock{font-size:42px;font-weight:900;letter-spacing:1.5px;line-height:1;text-align:right}
-.progress{height:8px;background:rgba(255,255,255,.22);border-radius:10px;overflow:hidden;margin:6px 0}
+.pacing-clock{font-size:36px;font-weight:900;letter-spacing:1px;line-height:1;text-align:right}
+.progress{height:6px;background:rgba(255,255,255,.22);border-radius:8px;overflow:hidden;margin:4px 0}
 .progress>div{height:100%;background:#60a5fa;width:0%;transition:width .2s}
 .epi-box .progress>div{background:#4ade80}
 .pacing-box.warning10 .progress>div,.pacing-box.due .progress>div{background:#fff!important}
 .pacing-box.waiting .progress>div{background:#b45309!important}
-.pacing-bot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.pacing-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:700}
 
-.int-btn{padding:3px 8px;font-size:11px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-weight:700}
+.int-btn{padding:2px 6px;font-size:10px;border-radius:4px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-weight:700}
 .int-btn.active{background:#20a66a;border-color:#20a66a}
-.btn-epi{background:#20a66a;color:#fff;border:0;border-radius:9px;padding:8px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.btn-epi{background:#20a66a;color:#fff;border:0;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.22)}
 .btn-epi:hover:not(:disabled){filter:brightness(1.1)}
 
-.core-grid{display:grid;grid-template-columns:1.05fr 1.25fr;gap:14px}
-.master-ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-button, .btn-link{border:0;border-radius:10px;padding:11px 12px;font-size:14px;font-weight:800;cursor:pointer;transition:.12s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.primary{background:var(--blue);color:#fff}.green{background:var(--green);color:#fff}.danger{background:var(--red);color:#fff}.orange{background:var(--orange);color:#172a3b}.purple{background:var(--purple);color:#fff}.neutral{background:#e4e9ee;color:#243d52}.dark{background:#35536e;color:#fff}
+.master-ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.master-ctrls button{padding:9px 4px;font-size:12.5px}
 
-.rhythm-panel{background:#f8fafc;border:2px solid #d5e2ec;border-radius:13px;padding:12px;transition:.25s}
-.rhythm-panel.check-due{background:#fff8eb;border:3px solid #f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
-.rhythm-panel.check-overtime{background:#fef2f2;border:3px solid #dc2626;animation:pulseDanger .8s infinite alternate}
-.check-banner{display:none;justify-content:space-between;align-items:center;background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:9px;margin-bottom:10px;font-weight:800;font-size:14px}
+.pre-cpr-box{background:#f4f8fc;border:1px solid #c9dcee;border-radius:10px;padding:8px 10px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+.pre-tags{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}
+.pre-inputs{display:flex;gap:5px;align-items:center}
+.pre-inputs input{padding:5px 7px;border:1px solid #c8d5df;border-radius:6px;font-size:12px;background:#fff}
+
+.sub-drawer{display:none;background:#f1f6fa;border:1px solid #bfd6ea;border-radius:8px;padding:7px 9px;margin-top:6px}
+
+/* ==================== 中欄：心律判讀＋緊急處置＋精簡給藥 ==================== */
+.rhythm-panel{background:#f8fafc;border:2px solid #d5e2ec;border-radius:10px;padding:9px 10px;transition:.2s}
+.rhythm-panel.check-due{background:#fff8eb;border:2.5px solid #f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.rhythm-panel.check-overtime{background:#fef2f2;border:2.5px solid #dc2626;animation:pulseDanger .8s infinite alternate}
+.check-banner{display:none;justify-content:space-between;align-items:center;background:#fef3c7;color:#92400e;padding:5px 9px;border-radius:7px;margin-bottom:6px;font-weight:800;font-size:12px}
 .rhythm-panel.check-due .check-banner{display:flex}
 .rhythm-panel.check-overtime .check-banner{display:flex;background:#fee2e2;color:#b91c1c}
-.rhythm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.r-btn{min-height:58px;flex-direction:column;padding:6px 4px;border-radius:9px}
-.r-btn b{font-size:15px}.r-btn small{font-size:10px;opacity:.85}
+.rhythm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.r-btn{min-height:48px;flex-direction:column;padding:4px 2px;border-radius:7px}
+.r-btn b{font-size:13px}.r-btn small{font-size:9.5px;opacity:.85}
 .vf{background:#ffd3d3;color:#991b1b}.pvt{background:#ffe0ce;color:#9a3412}.pea{background:#fef08a;color:#854d0e}.asy{background:#e2e8f0;color:#334155}.other{background:#dbeafe;color:#1e40af}
-.next-cycle-cta{display:none;width:100%;margin-top:10px;padding:14px;font-size:16px;background:var(--green);color:#fff;border-radius:10px;box-shadow:0 4px 12px rgba(32,166,106,.35)}
+.next-cycle-cta{display:none;width:100%;margin-top:7px;padding:9px;font-size:14px;background:var(--green);color:#fff;border-radius:8px;box-shadow:0 3px 10px rgba(32,166,106,.35)}
 .next-cycle-cta.show{display:flex}
 
-.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.act-btn{min-height:60px;flex-direction:column;padding:8px}
-.act-btn small{font-size:11px;font-weight:600;opacity:.9}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px}
+.act-btn{min-height:50px;flex-direction:column;padding:5px 4px}
+.act-btn b{font-size:12.5px}.act-btn small{font-size:10px;font-weight:600;opacity:.9}
 .btn-lucas.active{background:#0d7a53!important;color:#fff!important;border:2px solid #34d399!important;cursor:default!important}
 
-.sub-drawer{display:none;background:#f1f6fa;border:1px solid #bfd6ea;border-radius:10px;padding:10px;margin-bottom:10px}
-.etco2-bar{display:flex;align-items:center;gap:8px;background:#f4f7fa;padding:8px 12px;border-radius:10px;border:1px solid #dce6ed}
-.etco2-bar input{width:95px;padding:7px 10px;border:2px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:800;text-align:center}
+.etco2-bar{display:flex;align-items:center;gap:6px;background:#f4f7fa;padding:6px 9px;border-radius:8px;border:1px solid #dce6ed}
+.etco2-bar input{width:76px;padding:5px 7px;border:1.5px solid #94a3b8;border-radius:6px;font-size:14px;font-weight:800;text-align:center}
 
-/* 給藥途徑預設 IV 切換器（僅保留指引認可之 IV / IO） */
-.route-switch{display:inline-flex;align-items:center;gap:4px;background:#e2ecf5;padding:3px;border-radius:8px;border:1px solid #bfd6ea}
-.route-opt{padding:4px 10px;font-size:11px;border-radius:6px;background:transparent;color:#334155;font-weight:800;cursor:pointer}
+.route-switch{display:inline-flex;align-items:center;gap:3px;background:#e2ecf5;padding:2px;border-radius:6px;border:1px solid #bfd6ea}
+.route-opt{padding:3px 8px;font-size:10.5px;border-radius:5px;background:transparent;color:#334155;font-weight:800;cursor:pointer}
 .route-opt.active{background:var(--navy);color:#fff}
 
-/* 藥物按鈕：常規抗心律不整藥保持微紫突出，非常規藥物調為極淺柔和色系 */
-.med-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.med-btn{min-height:50px;flex-direction:column;align-items:flex-start;padding:7px 10px;background:#f8fafc;color:#334155;border:1px solid #e2e8f0;text-align:left}
+.med-card{flex:1 1 auto;justify-content:space-between}
+.med-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.med-btn{min-height:46px;flex-direction:column;align-items:flex-start;padding:5px 8px;background:#f8fafc;color:#334155;border:1px solid #e2e8f0;text-align:left;border-radius:7px}
 .med-btn:hover:not(:disabled){background:#f1f5f9;border-color:#cbd5e1}
-.med-btn b{font-size:13px}.med-btn small{font-size:10px;color:#64748b;font-weight:600}
+.med-btn b{font-size:12px}.med-btn small{font-size:9.5px;color:#64748b;font-weight:600}
 .med-btn.highlight-med{background:#f3e8ff;border-color:#d8b4fe;color:#581c87}
 .med-btn.highlight-med small{color:#6b21a8}
 
-/* ==================== 第三層：單一整合時間軸與品管閉環 ==================== */
-.view-tabs{display:flex;gap:6px}
-.tab-btn{padding:5px 11px;font-size:12px;border-radius:7px;background:#eef3f7;color:var(--navy)}
+/* ==================== 右欄：時間軸＋品管閉環＋HIS 匯出 ==================== */
+.right-card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.view-tabs{display:flex;gap:4px}
+.tab-btn{padding:4px 8px;font-size:11px;border-radius:6px;background:#eef3f7;color:var(--navy)}
 .tab-btn.active{background:var(--navy);color:#fff}
-.timeline-list{max-height:380px;overflow:auto;border:1px solid #e2e8f0;border-radius:11px;padding:4px 12px;background:#fff}
-.evt-row{display:grid;grid-template-columns:68px 1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;align-items:center;font-size:14px}
+.tab-btn.qi-tab.active{background:var(--purple);color:#fff}
+
+.panel-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;border:1px solid #e2e8f0;border-radius:9px;padding:4px 10px;background:#fff}
+.evt-row{display:grid;grid-template-columns:54px 1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid #f1f5f9;align-items:center;font-size:12.5px}
 .evt-row:last-child{border-bottom:0}
-.evt-elapsed{font-weight:800;color:var(--blue);font-size:13px}
-.evt-clock{font-size:12px;color:var(--muted);margin-left:6px}
-.btn-undo{padding:3px 8px;font-size:11px;border-radius:5px;background:#fff1f0;color:#cf1322;border:1px solid #ffa39e}
+.evt-elapsed{font-weight:800;color:var(--blue);font-size:11.5px}
+.evt-clock{font-size:11px;color:var(--muted);margin-left:5px}
+.btn-undo{padding:2px 6px;font-size:10px;border-radius:4px;background:#fff1f0;color:#cf1322;border:1px solid #ffa39e}
 
-/* 病歷複製格式切換區 */
-.export-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center;background:#f8fafc;border:1px solid #dce6ed;padding:10px 12px;border-radius:12px}
-.note-style-switch{display:inline-flex;background:#e2e8f0;padding:3px;border-radius:8px;gap:3px}
-.ns-btn{padding:6px 10px;font-size:12px;border-radius:6px;background:transparent;color:#334155;font-weight:800}
-.ns-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+/* 品管圖表區（同框切換顯示） */
+.qi-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px}
+.kpi-box{background:#f8fafc;border:1px solid #dbe5ec;border-radius:8px;padding:6px 9px}
+.kpi-box small{display:block;font-size:10.5px;color:var(--muted)}.kpi-box strong{font-size:15px;color:var(--navy)}
+.chart-box{border:1px solid #dbe5ec;border-radius:8px;padding:7px 9px;background:#fff;margin-bottom:7px}
 
-#qiSection{display:none;border:2px solid #93c5fd}
-.qi-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.kpi-box{background:#f8fafc;border:1px solid #dbe5ec;border-radius:10px;padding:10px 12px}
-.kpi-box small{display:block;font-size:11px;color:var(--muted)}.kpi-box strong{font-size:19px;color:var(--navy)}
-.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.chart-box{border:1px solid #dbe5ec;border-radius:11px;padding:12px;background:#fff}
+/* 底部匯出與 HIS 複製操作列 */
+.export-zone{margin-top:8px;background:#f4f8fc;border:1px solid #cfe0ef;border-radius:9px;padding:8px 9px;display:flex;flex-direction:column;gap:6px}
+.export-top-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.note-style-switch{display:inline-flex;background:#dce6f0;padding:2px;border-radius:6px;gap:2px}
+.ns-btn{padding:3px 8px;font-size:11px;border-radius:5px;background:transparent;color:#334155;font-weight:800}
+.ns-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.btn-copy-main{width:100%;padding:9px;font-size:13px;background:var(--blue);color:#fff;border-radius:8px}
+.export-sub-btns{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:5px}
+.export-sub-btns button,.export-sub-btns a{padding:6px 4px;font-size:11px;border-radius:6px}
 
-/* 嚴格版權與禁止轉用聲明欄 */
-.copyright-foot{
-  font-size:13px;color:#7f1d1d;background:#fef2f2;border:2px solid #fca5a5;
-  border-radius:12px;padding:14px 18px;line-height:1.7;font-weight:600
+/* ==================== 底部極簡版權宣告列 ==================== */
+.copyright-bar{
+  flex:0 0 auto;background:#fef2f2;border-top:1.5px solid #fca5a5;color:#7f1d1d;
+  padding:5px 14px;font-size:11px;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px
 }
-.copyright-foot strong{color:#991b1b;font-weight:900}
+.copyright-bar strong{color:#991b1b;font-weight:900}
 
-@media(max-width:1024px){
-  .dual-timer-grid,.core-grid,.charts-row{grid-template-columns:1fr}
-  .qi-kpis{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
-  .rhythm-grid{grid-template-columns:repeat(3,1fr)}
-  .action-grid,.med-quick-grid{grid-template-columns:repeat(2,1fr)}
-  .master-ctrls{grid-template-columns:repeat(2,1fr)}
-  .pacing-clock{font-size:34px}
+@media(max-width:1023px){
+  .war-room{grid-template-columns:1fr;overflow:visible}
+  .col-pane{overflow:visible}
+  .panel-scroll{max-height:300px}
 }
 </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
 
-<!-- ==================== 第一層：置頂固定狀態列 (Sticky HUD) ==================== -->
+<!-- ==================== 頂部置頂狀態列 ==================== -->
 <header class="sticky-hud">
   <div class="hud-brand">
     <h1>999 急救即時紀錄與品管系統</h1>
@@ -189,32 +230,19 @@ button:disabled{opacity:.4;cursor:not-allowed}
   </div>
 </header>
 
-<div class="container">
+<!-- ==================== 單頁三欄戰情主視窗 ==================== -->
+<main class="war-room">
 
-  <!-- 病人基本資料與啟動前歷程（啟動後自動收合） -->
-  <div class="meta-bar">
-    <input class="meta-input" id="patientIdInput" type="text" placeholder="病人 ID / 病歷號">
-    <input class="meta-input" id="locationInput" type="text" placeholder="地點 / 床號">
-    <button type="button" class="tag-btn" id="togglePreCprBtn" style="display:none;margin-left:auto" onclick="togglePreCprStrip()">＋ 補登啟動前事件</button>
-  </div>
-
-  <div class="pre-cpr-strip" id="preCprStrip">
-    <div class="pre-cpr-row">
-      <strong style="font-size:13px;color:var(--navy)">⏱ 啟動前歷程：</strong>
-      <input id="preCprTimeInput" type="text" style="width:92px;font-weight:700" title="可手動微調時間">
-      <button type="button" class="tag-btn" onclick="setPreCprTag('發現倒地/無反應')">發現倒地</button>
-      <button type="button" class="tag-btn" onclick="setPreCprTag('啟動 999 廣播')">廣播 999</button>
-      <button type="button" class="tag-btn" onclick="setPreCprTag('急救車及除顫器抵達')">急救車抵達</button>
-      <button type="button" class="tag-btn" onclick="setPreCprTag('確認無呼吸脈搏')">確認無脈搏</button>
-      <button type="button" class="tag-btn" onclick="setPreCprTag('建立 IV 管路')">建立 IV</button>
-      <input id="preCprEventInput" type="text" placeholder="或直接輸入事件..." style="flex:1;min-width:140px">
-      <button type="button" class="primary" style="padding:7px 14px;font-size:13px" onclick="recordPreCprEvent()">記錄</button>
+  <!-- 【左欄】病人資料 ＋ 雙計時引擎 ＋ 主控 ＋ 啟動前歷程 -->
+  <div class="col-pane">
+    <div class="card" style="padding:8px 10px">
+      <div class="meta-grid">
+        <input class="meta-input" id="patientIdInput" type="text" placeholder="病人 ID / 病歷號">
+        <input class="meta-input" id="locationInput" type="text" placeholder="地點 / 床號">
+      </div>
     </div>
-  </div>
 
-  <!-- ==================== 第二層：第一屏核心操作區 ==================== -->
-  <div class="dual-timer-grid">
-    <!-- 左：CPR 2分鐘循環 -->
+    <!-- CPR 2分鐘循環引擎 -->
     <div class="pacing-box cpr-box" id="cprBox">
       <div class="pacing-top">
         <span>🫀 CPR 2分鐘循環引擎</span>
@@ -223,12 +251,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="pacing-mid">
         <div class="pacing-num" id="cycleBig">0</div>
         <div>
-          <div style="font-weight:800;font-size:15px" id="cycleLabel">尚未開始 CPR</div>
+          <div style="font-weight:800;font-size:13.5px" id="cycleLabel">尚未開始 CPR</div>
           <div class="progress"><div id="cycleProgress"></div></div>
-          <div style="font-size:11px;opacity:.85" id="nextCheckLabel">下一次心律評估：--:--</div>
+          <div style="font-size:10.5px;opacity:.85" id="nextCheckLabel">下一次心律評估：--:--</div>
         </div>
         <div>
-          <div style="font-size:10px;opacity:.75;text-align:right">CYCLE COUNTDOWN</div>
+          <div style="font-size:9px;opacity:.75;text-align:right">CYCLE COUNTDOWN</div>
           <div class="pacing-clock" id="cycleCountdown">02:00</div>
         </div>
       </div>
@@ -237,11 +265,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
       </div>
     </div>
 
-    <!-- 右：Epinephrine 給藥倒數 -->
+    <!-- Epinephrine 給藥引擎 -->
     <div class="pacing-box epi-box" id="epiBox">
       <div class="pacing-top">
         <span style="color:#a7f3d0">💊 EPINEPHRINE 給藥引擎</span>
-        <div style="display:flex;align-items:center;gap:4px">
+        <div style="display:flex;align-items:center;gap:3px">
           <span>間隔:</span>
           <button type="button" class="int-btn active" id="int3" onclick="setEpiInterval(3)">3m</button>
           <button type="button" class="int-btn" id="int4" onclick="setEpiInterval(4)">4m</button>
@@ -251,12 +279,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="pacing-mid">
         <div class="pacing-num" id="epiBig">0</div>
         <div>
-          <div style="font-weight:800;font-size:15px" id="epiLabel">尚未給藥</div>
+          <div style="font-weight:800;font-size:13.5px" id="epiLabel">尚未給藥</div>
           <div class="progress"><div id="epiProgress"></div></div>
-          <div style="font-size:11px;opacity:.85" id="epiSubLabel">設定間隔：3 分鐘</div>
+          <div style="font-size:10.5px;opacity:.85" id="epiSubLabel">設定間隔：3 分鐘</div>
         </div>
         <div>
-          <div style="font-size:10px;opacity:.75;text-align:right">EPI COUNTDOWN</div>
+          <div style="font-size:9px;opacity:.75;text-align:right">EPI COUNTDOWN</div>
           <div class="pacing-clock" id="epiClock">03:00</div>
         </div>
       </div>
@@ -265,50 +293,73 @@ button:disabled{opacity:.4;cursor:not-allowed}
         <button type="button" class="btn-epi" onclick="recordEpinephrine()">💉 記錄 Epi 1 mg</button>
       </div>
     </div>
+
+    <!-- 主控按鈕與啟動前歷程 -->
+    <div class="card" style="flex:1 1 auto;justify-content:space-between">
+      <div>
+        <div class="master-ctrls">
+          <button type="button" class="primary" id="startBtn" onclick="startCPR()">▶ CPR START</button>
+          <button type="button" class="danger" id="roscBtn" onclick="recordROSC()" disabled>❤ ROSC</button>
+          <button type="button" class="orange" id="endBtn" onclick="toggleEndPanel()" disabled>■ 結束 CPR</button>
+          <button type="button" class="neutral" onclick="resetAll()">↻ 重置</button>
+        </div>
+
+        <div class="sub-drawer" id="endDrawer" style="background:#fff4d7;border-color:#efca7a">
+          <div style="font-weight:800;font-size:11.5px;color:#735400;margin-bottom:4px">選擇停止 CPR 原因：</div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap">
+            <button type="button" class="tag-btn" onclick="confirmEndCPR('急救無效')">急救無效</button>
+            <button type="button" class="tag-btn" onclick="confirmEndCPR('醫療團隊判斷停止')">團隊判斷停止</button>
+            <button type="button" class="tag-btn" onclick="confirmEndCPR('家屬決定停止')">家屬決定停止</button>
+            <button type="button" class="tag-btn" onclick="confirmEndCPR('其他')">其他</button>
+            <button type="button" class="tag-btn" style="background:#fff" onclick="toggleEndPanel()">取消</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pre-cpr-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:12px;color:var(--navy)">⏱ 啟動前 / 補登事件歷程</strong>
+          <input id="preCprTimeInput" type="text" style="width:74px;padding:3px 6px;border:1px solid #bfd6ea;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center" title="可手動微調時間">
+        </div>
+        <div class="pre-tags">
+          <button type="button" class="tag-btn" onclick="setPreCprTag('發現倒地/無反應')">發現倒地</button>
+          <button type="button" class="tag-btn" onclick="setPreCprTag('啟動 999 廣播')">廣播 999</button>
+          <button type="button" class="tag-btn" onclick="setPreCprTag('急救車及除顫器抵達')">急救車抵達</button>
+          <button type="button" class="tag-btn" onclick="setPreCprTag('確認無呼吸脈搏')">確認無脈搏</button>
+          <button type="button" class="tag-btn" onclick="setPreCprTag('建立 IV 管路')">建立 IV</button>
+        </div>
+        <div class="pre-inputs">
+          <input id="preCprEventInput" type="text" placeholder="或直接輸入事件..." style="flex:1">
+          <button type="button" class="primary" style="padding:5px 11px;font-size:12px" onclick="recordPreCprEvent()">記錄</button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- 主操作網格 -->
-  <div class="core-grid">
-    <section class="card" style="margin-bottom:0">
-      <div class="master-ctrls">
-        <button type="button" class="primary" id="startBtn" onclick="startCPR()">▶ CPR START</button>
-        <button type="button" class="danger" id="roscBtn" onclick="recordROSC()" disabled>❤ ROSC</button>
-        <button type="button" class="orange" id="endBtn" onclick="toggleEndPanel()" disabled>■ 結束 CPR</button>
-        <button type="button" class="neutral" onclick="resetAll()">↻ 重置</button>
+  <!-- 【中欄】心律判讀 ＋ 緊急處置與氣道 ＋ 精簡 7 藥 -->
+  <div class="col-pane">
+    <!-- 心律判讀區 -->
+    <div class="rhythm-panel" id="rhythmPanel">
+      <div class="check-banner" id="checkBanner">
+        <span>⚠ 2分鐘到！停止按壓評估心律</span>
+        <span style="font-size:14px" id="pauseTimerDisplay">中斷 00:00</span>
       </div>
-
-      <div class="sub-drawer" id="endDrawer" style="background:#fff4d7;border-color:#efca7a">
-        <div style="font-weight:800;font-size:13px;color:#735400;margin-bottom:6px">選擇停止 CPR 原因（非 ROSC）：</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="tag-btn" onclick="confirmEndCPR('急救無效')">急救無效</button>
-          <button type="button" class="tag-btn" onclick="confirmEndCPR('醫療團隊判斷停止')">醫療團隊判斷停止</button>
-          <button type="button" class="tag-btn" onclick="confirmEndCPR('家屬決定停止')">家屬決定停止</button>
-          <button type="button" class="tag-btn" onclick="confirmEndCPR('其他')">其他</button>
-          <button type="button" class="tag-btn" style="background:#fff" onclick="toggleEndPanel()">取消</button>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <strong style="font-size:13px;color:var(--navy)">❤ 心律判讀（初始 / 評估 / 變更）</strong>
+        <span style="font-size:12px;font-weight:800;color:var(--blue)" id="rhythmStatusText">尚未選擇</span>
       </div>
-
-      <div class="rhythm-panel" id="rhythmPanel">
-        <div class="check-banner" id="checkBanner">
-          <span>⚠ 2分鐘到！停止按壓評估心律</span>
-          <span style="font-size:18px" id="pauseTimerDisplay">中斷 00:00</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <strong style="font-size:14px;color:var(--navy)">❤ 心律判讀（初始 / 評估 / 變更）</strong>
-          <span style="font-size:13px;font-weight:800;color:var(--blue)" id="rhythmStatusText">尚未選擇</span>
-        </div>
-        <div class="rhythm-grid">
-          <button type="button" class="r-btn vf" onclick="handleRhythmClick('VF')"><b>⚡ VF</b><small>心室顫動</small></button>
-          <button type="button" class="r-btn pvt" onclick="handleRhythmClick('pVT')"><b>⚡ pVT</b><small>無脈搏VT</small></button>
-          <button type="button" class="r-btn pea" onclick="handleRhythmClick('PEA')"><b>○ PEA</b><small>無脈搏電氣</small></button>
-          <button type="button" class="r-btn asy" onclick="handleRhythmClick('Asystole')"><b>— Asystole</b><small>心搏停止</small></button>
-          <button type="button" class="r-btn other" onclick="handleRhythmClick('Other')"><b>◇ Other</b><small>其他心律</small></button>
-        </div>
-        <button type="button" class="next-cycle-cta" id="nextCycleBtn" onclick="startNextCycle()">▶ 恢復按壓（進入 Cycle 2）</button>
+      <div class="rhythm-grid">
+        <button type="button" class="r-btn vf" onclick="handleRhythmClick('VF')"><b>⚡ VF</b><small>心室顫動</small></button>
+        <button type="button" class="r-btn pvt" onclick="handleRhythmClick('pVT')"><b>⚡ pVT</b><small>無脈搏VT</small></button>
+        <button type="button" class="r-btn pea" onclick="handleRhythmClick('PEA')"><b>○ PEA</b><small>無脈搏電氣</small></button>
+        <button type="button" class="r-btn asy" onclick="handleRhythmClick('Asystole')"><b>— Asystole</b><small>心搏停止</small></button>
+        <button type="button" class="r-btn other" onclick="handleRhythmClick('Other')"><b>◇ Other</b><small>其他心律</small></button>
       </div>
-    </section>
+      <button type="button" class="next-cycle-cta" id="nextCycleBtn" onclick="startNextCycle()">▶ 恢復按壓（進入 Cycle 2）</button>
+    </div>
 
-    <section class="card" style="margin-bottom:0">
+    <!-- 緊急處置與 ETCO2 -->
+    <div class="card">
       <div class="card-title"><span class="card-title-left">🚨 緊急處置與氣道管理</span></div>
       <div class="action-grid">
         <button type="button" class="danger act-btn" onclick="recordDefib()">
@@ -318,47 +369,51 @@ button:disabled{opacity:.4;cursor:not-allowed}
           <b id="lucasTitle">⚙ LUCAS 架設上機</b><small id="lucasSub">上機後僅評估時暫停</small>
         </button>
         <button type="button" class="purple act-btn" onclick="toggleAirwayDrawer()">
-          <b>🫁 Airway 建置</b><small>氣管內管選號 / 氣切 / LMA</small>
+          <b>🫁 Airway 建置</b><small>氣管內管 / 氣切 / LMA</small>
         </button>
       </div>
 
-      <div class="sub-drawer" id="airwayDrawer">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
-          <strong style="font-size:13px">氣管內管 (ETT)：</strong>
-          <button type="button" class="tag-btn" onclick="recordEtt('6.5 Fr')">6.5 Fr</button>
-          <button type="button" class="tag-btn" onclick="recordEtt('7.0 Fr')">7.0 Fr</button>
-          <button type="button" class="tag-btn" onclick="recordEtt('7.5 Fr')">7.5 Fr</button>
-          <button type="button" class="tag-btn" onclick="recordEtt('8.0 Fr')">8.0 Fr</button>
-          <input id="customEttInput" type="text" placeholder="自訂號數/深度" style="width:115px;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px">
-          <button type="button" class="green" style="padding:5px 10px;font-size:12px" onclick="recordEtt()">記錄</button>
+      <div class="sub-drawer" id="airwayDrawer" style="margin-bottom:7px;margin-top:0">
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
+          <strong style="font-size:11.5px">ETT：</strong>
+          <button type="button" class="tag-btn" onclick="recordEtt('6.5 Fr')">6.5</button>
+          <button type="button" class="tag-btn" onclick="recordEtt('7.0 Fr')">7.0</button>
+          <button type="button" class="tag-btn" onclick="recordEtt('7.5 Fr')">7.5</button>
+          <button type="button" class="tag-btn" onclick="recordEtt('8.0 Fr')">8.0</button>
+          <input id="customEttInput" type="text" placeholder="自訂號數/深度" style="width:95px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:5px;font-size:11px">
+          <button type="button" class="green" style="padding:4px 8px;font-size:11px" onclick="recordEtt()">記錄</button>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          <strong style="font-size:13px">其他氣道：</strong>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center">
+          <strong style="font-size:11.5px">其他：</strong>
           <button type="button" class="tag-btn" onclick="recordAirway('Tracheal','氣切管')">Tracheal 氣切管</button>
           <button type="button" class="tag-btn" onclick="recordAirway('LMA','喉罩')">LMA 喉罩</button>
           <button type="button" class="tag-btn" style="background:#fff;margin-left:auto" onclick="toggleAirwayDrawer()">關閉</button>
         </div>
       </div>
 
-      <div class="etco2-bar" style="margin-bottom:12px">
-        <strong style="font-size:14px">📈 ETCO₂：</strong>
+      <div class="etco2-bar">
+        <strong style="font-size:13px">📈 ETCO₂：</strong>
         <input id="etco2Input" type="number" min="0" max="150" placeholder="數值">
-        <span style="font-weight:700;font-size:13px">mmHg</span>
-        <button type="button" class="primary" style="padding:7px 14px;font-size:13px" onclick="recordETCO2()">記錄數值</button>
-        <span id="etco2Hint" style="font-size:12px;color:var(--green);font-weight:700"></span>
+        <span style="font-weight:700;font-size:12px">mmHg</span>
+        <button type="button" class="primary" style="padding:5px 11px;font-size:12px" onclick="recordETCO2()">記錄</button>
+        <span id="etco2Hint" style="font-size:11.5px;color:var(--green);font-weight:700"></span>
       </div>
+    </div>
 
-      <div class="card-title" style="margin-top:4px">
+    <!-- 急救藥物區（定版精簡 7 藥・預設 IV・次要藥淺色） -->
+    <div class="card med-card">
+      <div class="card-title">
         <span class="card-title-left">💊 急救藥物（單擊即記錄）</span>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:5px">
           <div class="route-switch" title="依最新 ACLS 指引，僅保留 IV（預設）與 IO">
-            <span style="font-size:11px;font-weight:800;color:#475569;padding-left:4px">途徑：</span>
+            <span style="font-size:10px;font-weight:800;color:#475569;padding-left:3px">途徑:</span>
             <button type="button" class="route-opt active" id="rt-IV" onclick="setDrugRoute('IV')">IV</button>
             <button type="button" class="route-opt" id="rt-IO" onclick="setDrugRoute('IO')">IO</button>
           </div>
-          <button type="button" class="tag-btn" onclick="toggleCustomMedDrawer()">✎ 自訂藥物</button>
+          <button type="button" class="tag-btn" onclick="toggleCustomMedDrawer()">✎ 自訂</button>
         </div>
       </div>
+
       <div class="med-quick-grid">
         <button type="button" class="med-btn highlight-med" onclick="recordQuickDrug('Amiodarone','300 mg')">
           <b>Amiodarone 300mg</b><small id="sub-amio1">首劑 bolus (IV)</small>
@@ -383,69 +438,74 @@ button:disabled{opacity:.4;cursor:not-allowed}
         </button>
       </div>
 
-      <div class="sub-drawer" id="customMedDrawer" style="margin-top:8px;margin-bottom:0">
-        <div style="display:grid;grid-template-columns:1.5fr 1fr 0.8fr auto;gap:6px">
-          <input id="cMedName" type="text" placeholder="藥名 (如 Norepinephrine)" style="padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px">
-          <input id="cMedDose" type="text" placeholder="劑量 (選填)" style="padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px">
-          <input id="cMedRoute" type="text" value="IV" style="padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px">
-          <button type="button" class="primary" style="padding:7px 12px;font-size:13px" onclick="recordCustomMed()">＋記錄</button>
+      <div class="sub-drawer" id="customMedDrawer" style="margin-bottom:0">
+        <div style="display:grid;grid-template-columns:1.5fr 1fr 0.7fr auto;gap:5px">
+          <input id="cMedName" type="text" placeholder="藥名" style="padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px">
+          <input id="cMedDose" type="text" placeholder="劑量(選填)" style="padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px">
+          <input id="cMedRoute" type="text" value="IV" style="padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px">
+          <button type="button" class="primary" style="padding:5px 10px;font-size:12px" onclick="recordCustomMed()">＋記</button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
-  <!-- ==================== 第三層：單一整合時間軸與品管閉環 ==================== -->
-  <section class="card" style="margin-top:14px">
-    <div class="card-title">
-      <span class="card-title-left">◷ 999 急救事件時間軸（<span id="eventCount">0</span> 筆）</span>
-      <div class="view-tabs">
-        <button type="button" class="tab-btn active" id="tabChrono" onclick="setTimelineView('chrono')">依時間順序</button>
-        <button type="button" class="tab-btn" id="tabCycle" onclick="setTimelineView('cycle')">依 Cycle 分組</button>
+  <!-- 【右欄】即時時間軸 / 品管圖表雙分頁 ＋ HIS 一鍵複製 -->
+  <div class="col-pane">
+    <div class="card right-card">
+      <div class="card-title">
+        <span class="card-title-left">◷ 事件紀錄（<span id="eventCount">0</span> 筆）</span>
+        <div class="view-tabs">
+          <button type="button" class="tab-btn active" id="tabChrono" onclick="setRightView('chrono')">時間軸</button>
+          <button type="button" class="tab-btn" id="tabCycle" onclick="setRightView('cycle')">依 Cycle</button>
+          <button type="button" class="tab-btn qi-tab" id="tabQI" onclick="setRightView('qi')">📊 品管圖表</button>
+        </div>
+      </div>
+
+      <!-- 視圖 A：事件時間軸 -->
+      <div class="panel-scroll" id="timelineContainer">
+        <div style="padding:24px 10px;text-align:center;color:var(--muted);font-size:13px">尚無急救事件紀錄</div>
+      </div>
+
+      <!-- 視圖 B：品管指標與 SVG 圖表（同框切換） -->
+      <div class="panel-scroll" id="qiContainer" style="display:none">
+        <div class="qi-kpis" id="qiKpis"></div>
+        <div class="chart-box">
+          <div style="font-weight:800;font-size:12px;margin-bottom:3px;color:var(--navy)">Compression Pause 各 Cycle 中斷秒數（紅柱 ＞10s）</div>
+          <div id="pauseChart" style="height:125px"></div>
+        </div>
+        <div class="chart-box" style="margin-bottom:0">
+          <div style="font-weight:800;font-size:12px;margin-bottom:3px;color:var(--navy)">ETCO₂ 監測變化趨勢 (mmHg)</div>
+          <div id="etco2Chart" style="height:125px"></div>
+        </div>
+      </div>
+
+      <!-- 底部 HIS 護理紀錄匯出區 -->
+      <div class="export-zone">
+        <div class="export-top-row">
+          <span style="font-size:11.5px;font-weight:800;color:var(--navy)">HIS 護理紀錄格式：</span>
+          <div class="note-style-switch">
+            <button type="button" class="ns-btn active" id="ns-list" onclick="setNoteStyle('list')">條列時間軸</button>
+            <button type="button" class="ns-btn" id="ns-para" onclick="setNoteStyle('para')">連貫敘事段落</button>
+          </div>
+        </div>
+        <button type="button" class="btn-copy-main" onclick="copyMedicalNote()">📋 一鍵複製護理紀錄（無符號・預設IV）</button>
+        <div id="copyFeedback" style="font-size:11.5px;font-weight:800;color:var(--green);text-align:center;min-height:15px"></div>
+        <div class="export-sub-btns">
+          <button type="button" class="green" onclick="exportTXT()">📄 下載 TXT</button>
+          <button type="button" class="dark" onclick="exportCSV()">📊 品管 CSV</button>
+          <a href="https://sony0919198107-star.github.io/acls-999/survey.html" target="_blank" class="btn-link orange">📝 滿意度問卷</a>
+        </div>
       </div>
     </div>
-
-    <div class="timeline-list" id="timelineContainer">
-      <div style="padding:18px;text-align:center;color:var(--muted);font-size:14px">尚無急救事件紀錄</div>
-    </div>
-
-    <div class="export-bar">
-      <div class="note-style-switch" title="選擇貼進 HIS 護理紀錄的排版樣式">
-        <button type="button" class="ns-btn active" id="ns-list" onclick="setNoteStyle('list')">條列時間軸</button>
-        <button type="button" class="ns-btn" id="ns-para" onclick="setNoteStyle('para')">連貫敘事段落</button>
-      </div>
-      <button type="button" class="primary" onclick="copyMedicalNote()">📋 一鍵複製護理紀錄（純文字免改字）</button>
-      <button type="button" class="green" onclick="exportTXT()">📄 下載病程 TXT</button>
-      <button type="button" class="dark" onclick="exportCSV()">📊 下載品管 CSV</button>
-      <span id="copyFeedback" style="font-size:13px;font-weight:800;color:var(--green)"></span>
-      <a href="https://sony0919198107-star.github.io/acls-999/survey.html" target="_blank" class="btn-link orange" style="margin-left:auto">📝 填寫系統使用滿意度</a>
-    </div>
-  </section>
-
-  <!-- 急救結束自動展開：品管指標與 SVG 視覺圖表 -->
-  <section class="card" id="qiSection">
-    <div class="card-title"><span class="card-title-left">📊 CPR 品質指標與品管總結（ACLS QI）</span></div>
-    <div class="qi-kpis" id="qiKpis"></div>
-    <div class="charts-row">
-      <div class="chart-box">
-        <div style="font-weight:800;font-size:14px;margin-bottom:4px">Compression Pause 各 Cycle 中斷秒數（紅柱 ＞10s）</div>
-        <div id="pauseChart" style="height:170px"></div>
-      </div>
-      <div class="chart-box">
-        <div style="font-weight:800;font-size:14px;margin-bottom:4px">ETCO₂ 監測變化趨勢 (mmHg)</div>
-        <div id="etco2Chart" style="height:170px"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 嚴格版權宣告與禁止轉用欄 -->
-  <div class="copyright-foot" id="copyrightSection">
-    <strong id="copySignature">⛔ 版權所有・禁止複製、拷貝與轉用（All Rights Reserved）：</strong><br>
-    1. 本系統《999 急救即時紀錄與品管系統》之介面架構、雙核心倒數邏輯、按壓中斷品管演算法及原始碼，著作權全數歸屬 <strong>奇美醫療財團法人佳里奇美醫院 專科護理師 曾妍鳳</strong> 所有。<br>
-    2. <strong>未經原開發者書面授權，嚴禁任何個人或機構進行複製、拷貝、修改、重製、散布或轉作他用</strong>，違者將依法追究智慧財產權責任。<br>
-    3. 本工具僅供原開發者授權之急救計時輔助與品管紀錄使用，不自動判讀心電圖或取代醫師臨床醫囑（唯獨「一鍵複製護理紀錄」功能允許醫護人員複製病程文字貼入病歷）。
   </div>
 
-</div>
+</main>
+
+<!-- ==================== 底部精簡版權宣告與防竄改列 ==================== -->
+<footer class="copyright-bar" id="copyrightSection">
+  <span id="copySignature">⛔ <strong>版權所有・禁止複製、拷貝與轉用</strong>｜著作權歸屬：<strong>奇美醫療財團法人佳里奇美醫院 專科護理師 曾妍鳳</strong></span>
+  <span>未經書面授權嚴禁重製或轉作他用（僅授權醫護人員透過「一鍵複製護理紀錄」功能貼入正式病歷）</span>
+</footer>
 
 <script>
 /* ==================== 版權與防複製・防竄改保護引擎 ==================== */
@@ -475,8 +535,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
     if (!valid) {
       document.body.innerHTML = `
         <div style="background:#102f4a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:sans-serif">
-          <h1 style="color:#f87171;font-size:32px;margin-bottom:12px">⛔ 系統版權宣告異常・已鎖定停用</h1>
-          <p style="font-size:16px;max-width:560px;line-height:1.7;color:#e2e8f0">
+          <h1 style="color:#f87171;font-size:30px;margin-bottom:12px">⛔ 系統版權宣告異常・已鎖定停用</h1>
+          <p style="font-size:15px;max-width:540px;line-height:1.7;color:#e2e8f0">
             本系統為 <strong>專科護理師 曾妍鳳</strong> 原創所有，禁止複製、拷貝與轉用。<br>
             偵測到底層版權聲明已被移除或竄改，系統已自動停止運作。
           </p>
@@ -503,7 +563,7 @@ let state = {
   epiCount: 0, lastEpiTs: null, epiIntervalMin: 3, epiLock: false,
   drugRoute: "IV", noteStyle: "list",
   lucasActive: false, soundOn: true, testMode: false, lastBeepSec: -1,
-  timelineView: "chrono", events: []
+  rightView: "chrono", events: []
 };
 let ticker = null, audioCtx = null, userEditedPreTime = false;
 
@@ -542,7 +602,7 @@ function playBeep(freq = 920, dur = 0.22, vol = 0.85) {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = "triangle"; // 三角波穿透力與響度顯著高於正弦波
+    osc.type = "triangle";
     osc.frequency.value = freq;
     gain.gain.setValueAtTime(vol, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + dur);
@@ -575,10 +635,6 @@ setInterval(() => {
 document.getElementById("preCprTimeInput").addEventListener("input", () => userEditedPreTime = true);
 
 function setPreCprTag(txt) { document.getElementById("preCprEventInput").value = txt; }
-function togglePreCprStrip() {
-  const s = document.getElementById("preCprStrip");
-  s.style.display = s.style.display === "none" ? "block" : "none";
-}
 function recordPreCprEvent() {
   const txt = document.getElementById("preCprEventInput").value.trim();
   const t = document.getElementById("preCprTimeInput").value.trim() || nowClock();
@@ -613,16 +669,12 @@ function undoEvent(id) {
 
 function startCPR() {
   if (state.started) return;
-  // 趁使用者點擊按鍵的瞬間解鎖瀏覽器音效引擎，確保後續倒數自動響鈴不受阻擋
   if (state.soundOn) playBeep(880, 0.12, 0.5);
 
   const now = Date.now();
   state.started = true; state.running = true; state.cycle = 1;
   state.startTs = now; state.cycleStartTs = now;
   state.currentRhythm = state.initialRhythm;
-
-  document.getElementById("preCprStrip").style.display = "none";
-  document.getElementById("togglePreCprBtn").style.display = "inline-flex";
 
   addEvent(`CPR START${state.currentRhythm ? ` (初始心律: ${state.currentRhythm})` : ""}`, "CPR");
   updateUI();
@@ -652,7 +704,6 @@ function enterRhythmCheck() {
   state.pauseStartTs = Date.now();
   state.pauseElapsed = 0;
   state.rhythmCheckedForCycle = false;
-  // 2分鐘時間到：發出大聲雙響提示音
   playBeep(1150, 0.28, 0.9);
   setTimeout(() => playBeep(1350, 0.35, 0.9), 260);
 
@@ -787,6 +838,7 @@ function recordROSC() {
   state.rosced = true; state.running = false;
   clearInterval(ticker);
   addEvent("❤ ROSC（恢復自發性循環）", "OUTCOME");
+  setRightView("qi");
   updateUI();
 }
 
@@ -799,6 +851,7 @@ function confirmEndCPR(reason) {
   clearInterval(ticker);
   addEvent(`■ 結束 CPR（原因：${reason}）`, "OUTCOME");
   document.getElementById("endDrawer").style.display = "none";
+  setRightView("qi");
   updateUI();
 }
 
@@ -814,13 +867,11 @@ function resetAll() {
     epiCount: 0, lastEpiTs: null, epiIntervalMin: 3, epiLock: false,
     drugRoute: "IV", noteStyle: "list",
     lucasActive: false, soundOn: keepSound, testMode: keepTest, lastBeepSec: -1,
-    timelineView: "chrono", events: []
+    rightView: "chrono", events: []
   };
   setDrugRoute("IV");
   setNoteStyle("list");
-  document.getElementById("preCprStrip").style.display = "block";
-  document.getElementById("togglePreCprBtn").style.display = "none";
-  document.getElementById("qiSection").style.display = "none";
+  setRightView("chrono");
   updateUI();
 }
 
@@ -838,7 +889,7 @@ function updateTimers() {
   cprBox.className = "pacing-box cpr-box";
   if (state.waitingRhythm) {
     cprBox.classList.add("waiting");
-    document.getElementById("cycleHint").textContent = "⚠ 請於下方點選評估心律以推進下一循環";
+    document.getElementById("cycleHint").textContent = "⚠ 請於中欄點選評估心律以推進下一循環";
     document.getElementById("pauseTimerDisplay").textContent = `中斷 ${fmtSec(state.pauseElapsed)}`;
     const rp = document.getElementById("rhythmPanel");
     rp.classList.toggle("check-overtime", state.pauseElapsed > 10);
@@ -846,7 +897,6 @@ function updateTimers() {
   } else if (state.running && remain <= 10 && remain > 0) {
     cprBox.classList.add("warning10");
     document.getElementById("cycleHint").textContent = `🔔 剩餘 ${remain} 秒！準備換手與評估心律`;
-    // 從倒數 10 秒開始每秒響鈴，最後 3 秒提高音頻加強警示
     if (state.lastBeepSec !== remain) {
       state.lastBeepSec = remain;
       const pitch = remain <= 3 ? 1050 : 820;
@@ -882,35 +932,47 @@ function updateTimers() {
   }
 }
 
-function setTimelineView(v) {
-  state.timelineView = v;
+function setRightView(v) {
+  state.rightView = v;
   document.getElementById("tabChrono").classList.toggle("active", v === "chrono");
   document.getElementById("tabCycle").classList.toggle("active", v === "cycle");
-  renderTimeline();
+  document.getElementById("tabQI").classList.toggle("active", v === "qi");
+
+  const tBox = document.getElementById("timelineContainer");
+  const qBox = document.getElementById("qiContainer");
+  if (v === "qi") {
+    tBox.style.display = "none";
+    qBox.style.display = "block";
+    renderQISection();
+  } else {
+    qBox.style.display = "none";
+    tBox.style.display = "block";
+    renderTimeline();
+  }
 }
 
 function renderTimeline() {
   const box = document.getElementById("timelineContainer");
   document.getElementById("eventCount").textContent = state.events.length;
   if (!state.events.length) {
-    box.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:14px">尚無急救事件紀錄</div>';
+    box.innerHTML = '<div style="padding:24px 10px;text-align:center;color:var(--muted);font-size:13px">尚無急救事件紀錄</div>';
     return;
   }
 
-  if (state.timelineView === "chrono") {
+  if (state.rightView === "chrono") {
     box.innerHTML = state.events.slice().reverse().map(e => `
       <div class="evt-row">
         <div class="evt-elapsed">${e.elapsed}</div>
-        <div><strong>${e.label}</strong><span class="evt-clock">${e.clock}${e.cycle ? ` · Cycle ${e.cycle}` : ""}</span></div>
-        <button type="button" class="btn-undo" onclick="undoEvent('${e.id}')">✕ 撤銷</button>
+        <div><strong>${e.label}</strong><span class="evt-clock">${e.clock}${e.cycle ? ` · C${e.cycle}` : ""}</span></div>
+        <button type="button" class="btn-undo" onclick="undoEvent('${e.id}')">✕</button>
       </div>
     `).join("");
   } else {
     const groups = {};
     state.events.forEach(e => { const c = e.cycle || 0; (groups[c] = groups[c] || []).push(e); });
     box.innerHTML = Object.keys(groups).map(Number).sort((a,b)=>a-b).map(c => `
-      <div style="padding:8px 0;border-bottom:2px solid #e2e8f0">
-        <div style="font-weight:800;color:var(--navy);background:#f1f5f9;padding:5px 10px;border-radius:6px;font-size:13px">
+      <div style="padding:5px 0;border-bottom:1.5px solid #e2e8f0">
+        <div style="font-weight:800;color:var(--navy);background:#f1f5f9;padding:3px 8px;border-radius:5px;font-size:11.5px">
           ${c === 0 ? "啟動前 / 就定位歷程" : `CPR Cycle ${c}`}
         </div>
         ${groups[c].map(e => `
@@ -962,9 +1024,10 @@ function updateUI() {
     document.getElementById("lucasSub").textContent = "上機後僅評估時暫停";
   }
 
-  renderTimeline();
+  document.getElementById("eventCount").textContent = state.events.length;
+  if (state.rightView === "qi") renderQISection();
+  else renderTimeline();
   updateTimers();
-  if (ended) renderQISection();
 }
 
 function getPauses() {
@@ -973,8 +1036,6 @@ function getPauses() {
 }
 
 function renderQISection() {
-  const sec = document.getElementById("qiSection");
-  sec.style.display = "block";
   const pauses = getPauses();
   const over10 = pauses.filter(p => p.sec > 10).length;
   const maxP = pauses.reduce((m, p) => Math.max(m, p.sec), 0);
@@ -988,32 +1049,32 @@ function renderQISection() {
   ].map(([k,v]) => `<div class="kpi-box"><small>${k}</small><strong>${v}</strong></div>`).join("");
 
   const pEl = document.getElementById("pauseChart");
-  if (!pauses.length) { pEl.innerHTML = '<div style="padding:60px 0;text-align:center;color:var(--muted);font-size:13px">無中斷紀錄</div>'; }
+  if (!pauses.length) { pEl.innerHTML = '<div style="padding:40px 0;text-align:center;color:var(--muted);font-size:12px">尚無中斷紀錄</div>'; }
   else {
     const maxV = Math.max(12, ...pauses.map(p => p.sec));
     const bars = pauses.map((p, i) => {
-      const w = 100 / pauses.length, h = (p.sec / maxV) * 120;
+      const w = 100 / pauses.length, h = (p.sec / maxV) * 85;
       const color = p.sec > 10 ? "#dc2626" : "#20a66a";
       return `<g transform="translate(${i * w}, 0)">
-        <rect x="20%" y="${135 - h}" width="60%" height="${h}" fill="${color}" rx="4"/>
-        <text x="50%" y="${130 - h}" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${p.sec}s</text>
-        <text x="50%" y="155" text-anchor="middle" font-size="11" fill="#64748b">C${p.cycle}</text>
+        <rect x="20%" y="${102 - h}" width="60%" height="${h}" fill="${color}" rx="3"/>
+        <text x="50%" y="${97 - h}" text-anchor="middle" font-size="11" font-weight="bold" fill="${color}">${p.sec}s</text>
+        <text x="50%" y="118" text-anchor="middle" font-size="10.5" fill="#64748b">C${p.cycle}</text>
       </g>`;
     }).join("");
-    pEl.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 400 165">${bars}</svg>`;
+    pEl.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 360 125">${bars}</svg>`;
   }
 
   const ets = state.events.filter(e => e.cat === "ETCO2").map(e => e.details.etco2);
   const eEl = document.getElementById("etco2Chart");
-  if (!ets.length) { eEl.innerHTML = '<div style="padding:60px 0;text-align:center;color:var(--muted);font-size:13px">無 ETCO2 紀錄</div>'; }
+  if (!ets.length) { eEl.innerHTML = '<div style="padding:40px 0;text-align:center;color:var(--muted);font-size:12px">尚無 ETCO2 紀錄</div>'; }
   else {
     const maxE = Math.max(50, ...ets);
-    const pts = ets.map((v, i) => `${ets.length===1?200:(30 + i*(340/(ets.length-1)))},${135 - (v/maxE)*110}`).join(" ");
+    const pts = ets.map((v, i) => `${ets.length===1?180:(25 + i*(310/(ets.length-1)))},${102 - (v/maxE)*80}`).join(" ");
     const dots = ets.map((v, i) => {
-      const cx = ets.length===1?200:(30 + i*(340/(ets.length-1))), cy = 135 - (v/maxE)*110;
-      return `<circle cx="${cx}" cy="${cy}" r="4" fill="#2684ff"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" font-weight="bold" fill="#102f4a">${v}</text>`;
+      const cx = ets.length===1?180:(25 + i*(310/(ets.length-1))), cy = 102 - (v/maxE)*80;
+      return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#2684ff"/><text x="${cx}" y="${cy-7}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#102f4a">${v}</text>`;
     }).join("");
-    eEl.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 400 165"><polyline fill="none" stroke="#2684ff" stroke-width="3" points="${pts}"/>${dots}</svg>`;
+    eEl.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 360 125"><polyline fill="none" stroke="#2684ff" stroke-width="2.5" points="${pts}"/>${dots}</svg>`;
   }
 }
 
@@ -1025,10 +1086,11 @@ function buildNoteText() {
   const over10 = pauses.filter(p => p.sec > 10).length;
   const maxP = pauses.reduce((m, p) => Math.max(m, p.sec), 0);
 
-  const cleanEvents = state.events.map(e => {
-    const cleanLabel = stripEmojiForHIS(e.label);
-    return { clock: e.clock, elapsed: e.elapsed, text: cleanLabel };
-  });
+  const cleanEvents = state.events.map(e => ({
+    clock: e.clock,
+    elapsed: e.elapsed,
+    text: stripEmojiForHIS(e.label)
+  }));
 
   const bodyLines = state.noteStyle === "para"
     ? [cleanEvents.map(e => `${e.clock} ${e.text}`).join("；") + (cleanEvents.length ? "。" : "")]
@@ -1053,8 +1115,8 @@ function copyMedicalNote() {
   const noteText = buildNoteText();
   const fb = document.getElementById("copyFeedback");
   const showSuccess = () => {
-    fb.textContent = "✓ 純文字護理紀錄已複製（無符號/預設IV）！可直接貼入 HIS 病歷";
-    setTimeout(() => fb.textContent = "", 4500);
+    fb.textContent = "✓ 純文字護理紀錄已複製！可直接貼入 HIS 病歷";
+    setTimeout(() => fb.textContent = "", 4000);
   };
 
   if (navigator.clipboard && window.isSecureContext) {
@@ -1075,7 +1137,7 @@ function fallbackCopy(text, callback) {
     document.execCommand("copy");
     if (callback) callback();
   } catch (e) {
-    alert("複製失敗，請改用「下載病程 TXT」功能。");
+    alert("複製失敗，請改用「下載 TXT」功能。");
   }
   document.body.removeChild(ta);
 }
